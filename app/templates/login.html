@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-container">
+    <h2>Login Pengguna</h2>
+    <form action="/login" method="POST">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Masuk</button>
+
+        <p>Belum punya akun? <a href="/register">Daftar di sini</a></p>
+    </form>
+</div>
+{% endblock %}

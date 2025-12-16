@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .admin-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .admin-title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th {
+        background: #333;
+        color: white;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+
+    .input-inline {
+        width: 100%;
+        padding: 6px 8px;
+        margin: 4px 0;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    textarea.input-inline {
+        resize: vertical;
+        min-height: 60px;
+    }
+
+    .btn-save {
+        background: #28a745;
+        color: white !important;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        margin-top: 6px;
+    }
+    .btn-save:hover { opacity: .95; }
+</style>
+
+<div class="admin-container">
+    <div class="admin-title">Dashboard Karyawan</div>
+    <hr>
+
+    <div class="section-title">Input / Edit Spesifikasi Mobil</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Mobil</th>
+                <th>Merk</th>
+                <th>Model</th>
+                <th>Form Spesifikasi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+            <tr>
+                <td>{{ car.id }}</td>
+                <td>{{ car.merk }}</td>
+                <td>{{ car.model }}</td>
+
+                <td>
+                    <form action="{{ url_for('karyawan.update_specs', car_id=car.id) }}" method="POST">
+
+                        <label>Mesin</label>
+                        <input class="input-inline" type="text" name="mesin"
+                               value="{{ car.specs.mesin if car.specs else '' }}">
+
+                        <label>Transmisi</label>
+                        <input class="input-inline" type="text" name="transmisi"
+                               value="{{ car.specs.transmisi if car.specs else '' }}">
+
+                        <label>Bahan Bakar</label>
+                        <input class="input-inline" type="text" name="bahan_bakar"
+                               value="{{ car.specs.bahan_bakar if car.specs else '' }}">
+
+                        <label>Warna</label>
+                        <input class="input-inline" type="text" name="warna"
+                               value="{{ car.specs.warna if car.specs else '' }}">
+
+                        <label>Fitur</label>
+                        <textarea class="input-inline" name="fitur">{{ car.specs.fitur if car.specs else '' }}</textarea>
+
+                        <label>Catatan</label>
+                        <textarea class="input-inline" name="catatan">{{ car.specs.catatan if car.specs else '' }}</textarea>
+
+                        <button type="submit" class="btn-save">Simpan Spesifikasi</button>
+                    </form>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.procedure-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.procedure-wrapper h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.procedure-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.procedure-card:hover {
+    transform: translateY(-5px);
+}
+
+.procedure-card h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.procedure-card ul {
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.procedure-card p {
+    line-height: 1.6;
+}
+
+.step-number {
+    display: inline-block;
+    background: #007bff;
+    color: #fff;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    text-align: center;
+    line-height: 28px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+</style>
+
+<div class="procedure-wrapper">
+    <h2>Layanan dan Prosedur Pembelian</h2>
+
+    <!-- Prosedur Pembelian Cash -->
+    <div class="procedure-card">
+        <h3><span class="step-number">1</span>Pembelian Cash</h3>
+        <p>Pembelian secara tunai, proses cepat, mudah, dan aman. Langkah-langkah:</p>
+        <ul>
+            <li>Pilih mobil yang diinginkan dari listing kami.</li>
+            <li>Konfirmasi harga dan kondisi kendaraan dengan sales.</li>
+            <li>Lakukan pembayaran melalui transfer bank atau cash di kantor.</li>
+            <li>Terima bukti pembayaran dan dokumen kendaraan.</li>
+        </ul>
+    </div>
+
+    <!-- Prosedur Pembelian Kredit -->
+    <div class="procedure-card">
+        <h3><span class="step-number">2</span>Pembelian Kredit</h3>
+        <p>Proses pembelian dengan sistem cicilan melalui lembaga pembiayaan resmi. Syarat dokumen:</p>
+        <ul>
+            <li>KTP dan KK asli pemohon.</li>
+            <li>Slip gaji 3 bulan terakhir (bagi karyawan).</li>
+            <li>Rekening koran/tabungan 3 bulan terakhir.</li>
+            <li>Formulir aplikasi kredit yang diisi lengkap.</li>
+        </ul>
+        <p>Langkah-langkah:</p>
+        <ul>
+            <li>Ajukan kredit ke sales kami dengan dokumen lengkap.</li>
+            <li>Tim kami akan membantu proses pengajuan ke leasing.</li>
+            <li>Setelah disetujui, tanda tangan kontrak dan mulai cicilan.</li>
+        </ul>
+    </div>
+
+    <!-- Prosedur Balik Nama & Pajak -->
+    <div class="procedure-card">
+        <h3><span class="step-number">3</span>Balik Nama & Pajak</h3>
+        <p>Kami membantu semua proses administrasi kendaraan agar legalitas aman.</p>
+        <ul>
+            <li>Proses balik nama BPKB dan STNK atas nama pembeli.</li>
+            <li>Pembayaran pajak tahunan dan administrasi kendaraan.</li>
+            <li>Pengurusan dokumen selesai, mobil siap digunakan.</li>
+        </ul>
+    </div>
+
+    <!-- Tips Tambahan -->
+    <div class="procedure-card">
+        <h3><span class="step-number">4</span>Tips & Layanan Tambahan</h3>
+        <ul>
+            <li>Kami menyediakan garansi mesin 6 bulan untuk mobil tertentu.</li>
+            <li>Sales kami siap memberikan konsultasi gratis sebelum pembelian.</li>
+            <li>Melayani antar mobil ke rumah pembeli jika diperlukan.</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

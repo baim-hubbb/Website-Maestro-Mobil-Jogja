@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+#chat-container { max-width:700px; margin:30px auto; border:1px solid #ddd; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; height:500px; background:#fdfdfd; }
+#chat-header { padding:10px 20px; background:#222; color:white; font-weight:bold; text-align:center; }
+#messages { flex:1; padding:15px; overflow-y:auto; background:#f9f9f9; }
+.message { margin-bottom:10px; padding:8px 12px; border-radius:12px; max-width:70%; word-wrap:break-word; }
+.message.admin { background:#e0e0e0; margin-left:auto; }
+.message.customer { background:#90caf9; margin-right:auto; color:black; }
+#chat-input-container { display:flex; border-top:1px solid #ddd; padding:10px; gap:10px; }
+#chat-input-container input { flex:1; padding:10px; border-radius:20px; border:1px solid #ccc; outline:none; }
+#chat-input-container button { padding:10px 20px; background:#222; color:white; border:none; border-radius:20px; cursor:pointer; }
+#customer-list { padding:15px; }
+#customer-list ul { list-style:none; padding:0; }
+#customer-list li { padding:8px 12px; margin-bottom:5px; background:#f1f1f1; border-radius:8px; }
+#customer-list li a { text-decoration:none; color:#222; font-weight:500; }
+</style>
+
+<div id="chat-container">
+    <div id="chat-header">Chat Maestro Mobil</div>
+
+    {% if role == 'admin' %}
+    <!-- Admin: daftar customer -->
+    <div id="customer-list">
+        <p><strong>Pilih customer:</strong></p>
+        <ul>
+            {% for user in users %}
+            <li><a href="{{ url_for('main.chat', customer_id=user.id) }}">{{ user.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% if selected_customer_id %}
+    <div id="messages">
+        {% for msg in messages %}
+        <div class="message {% if msg.sender_id == current_user.id %}admin{% else %}customer{% endif %}">
+            <strong>{{ 'Anda' if msg.sender_id == current_user.id else 'Customer' }}:</strong>
+            {{ msg.message }}
+            <br><small>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="{{ url_for('main.chat', customer_id=selected_customer_id) }}">
+        <div id="chat-input-container">
+            <input type="text" name="message" placeholder="Ketik pesan..." required>
+            <button type="submit">Kirim</button>
+        </div>
+    </form>
+    {% endif %}
+
+    {% else %}
+    <!-- Customer -->
+    <div id="messages">
+        {% for msg in messages %}
+        <div class="message {% if msg.sender_id == current_user.id %}customer{% else %}admin{% endif %}">
+            <strong>{{ 'Anda' if msg.sender_id == current_user.id else 'Admin' }}:</strong>
+            {{ msg.message }}
+            <br><small>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="{{ url_for('main.chat') }}">
+        <div id="chat-input-container">
+            <input type="text" name="message" placeholder="Ketik pesan..." required>
+            <button type="submit">Kirim</button>
+        </div>
+    </form>
+    {% endif %}
+</div>
+
+{% endblock %}

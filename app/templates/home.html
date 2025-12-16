@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+
+.hero-banner {
+    width: 2075px;
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-top: 20px;
+
+    /* Gradient overlay */
+    background: linear-gradient(135deg, rgba(47, 47, 48, 0.75), rgba(244, 3, 3, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-banner h1 {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 3px rgba(0,0,0,0.45);
+    position: relative;
+    z-index: 3;
+}
+
+/* LAPISAN GAMBAR YANG BERGERAK */
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300%;
+    height: 100%;
+    display: flex;
+    animation: slideCars 32s linear infinite;
+    opacity: 0.25; /* transparan supaya tidak ganggu teks */
+}
+
+.hero-slider img {
+    width: 33.333%;
+    object-fit: cover;
+}
+
+/* ANIMASI SLIDING */
+@keyframes slideCars {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-66.666%); }
+}
+
+.section-title {
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #333;
+    border-left: 6px solid #6a5af9;
+    padding-left: 10px;
+}
+
+
+.car-card {
+    width: 280px;
+    padding: 12px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.car-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* Ribbon label */
+.ribbon {
+    position: absolute;
+    top: 12px;
+    left: -8px;
+    background: #6a5af9;
+    color: #fff;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 0 12px 12px 0;
+}
+
+.car-img {
+    width: 100%;
+    height: 165px;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.car-info {
+    margin-top: 12px;
+}
+
+.car-info h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #444;
+}
+
+.car-info p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Container mobil */
+.car-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Button Lihat Semua */
+.btn-more {
+    margin-top: 10px;
+    background: #6a5af9;
+    padding: 8px 18px;
+    border-radius: 10px;
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-more:hover {
+    background: #5846e0;
+}
+
+</style>
+
+
+
+
+<!-- =============== HERO BANNER =============== -->
+<div class="hero-banner">
+
+    <!-- Background car slider -->
+    <div class="hero-slider">
+        <img src="{{ url_for('static', filename='images/cars/alphard.png') }}">
+        <img src="{{ url_for('static', filename='images/cars/ayla.png') }}">
+        <img src="{{ url_for('static', filename='images/cars/yaris.png') }}">
+        <img src="{{ url_for('static', filename='images/cars/captiva.png') }}">
+        <img src="{{ url_for('static', filename='images/cars/civic.png') }}">
+    </div>
+
+    <h1>Temukan Mobil Impianmu</h1>
+
+</div>
+
+
+
+<!-- =============== MOBIL TERBARU =============== -->
+<h3 class="section-title">🔥 Mobil Terbaru</h3>
+
+<div class="car-container">
+
+    {% for car in latest_cars %}
+    <div class="car-card">
+
+        <div class="ribbon">NEW</div>
+
+        {% set image_name = car.model|lower|replace(' ', '_') ~ '.png' %}
+
+        <a href="{{ url_for('main.detail', car_id=car.id) }}">
+            <img class="car-img"
+                src="{{ url_for('static', filename='images/cars/' ~ image_name) }}"
+                onerror="this.src='{{ url_for('static', filename='images/cars/default.jpg') }}'">
+        </a>
+
+        <div class="car-info">
+            <h4>{{ car.merk }} {{ car.model }}</h4>
+            <p>✨ Tahun {{ car.tahun }}</p>
+            <p><strong>💰 Rp {{ '{:,.0f}'.format(car.harga) }}</strong></p>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<a class="btn-more" href="{{ url_for('main.listing') }}">Lihat Semua Mobil →</a>
+
+
+
+
+<!-- =============== MOBIL PALING LAKU =============== -->
+<h3 class="section-title">🏆 Mobil Paling Laku</h3>
+
+<div class="car-container">
+
+    {% for car, total in best_selling %}
+    <div class="car-card">
+
+        <div class="ribbon" style="background:#ff5e8e;">BEST</div>
+
+        {% set image_name = car.model|lower|replace(' ', '_') ~ '.png' %}
+
+        <a href="{{ url_for('main.detail', car_id=car.id) }}">
+            <img class="car-img"
+                src="{{ url_for('static', filename='images/cars/' ~ image_name) }}"
+                onerror="this.src='{{ url_for('static', filename='images/cars/default.jpg') }}'">
+        </a>
+
+        <div class="car-info">
+            <h4>{{ car.merk }} {{ car.model }}</h4>
+            <p>📅 {{ car.tahun }}</p>
+            <p>💰 Rp {{ '{:,.0f}'.format(car.harga) }}</p>
+            <p>🔥 Terjual <strong>{{ total or 0 }}</strong> unit</p>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

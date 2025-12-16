@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+form input[type="month"] {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+form button, form a {
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+form button {
+    background-color: #007bff;
+}
+
+form a {
+    background-color: #6c757d;
+}
+
+form button:hover { background-color: #0056b3; }
+form a:hover { background-color: #5a6268; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+.table-scroll {
+    max-height: 350px;   
+    overflow-y: auto;
+    display: block;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+}
+
+table tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+
+canvas#salesChart {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+</style>
+
+<div class="container">
+    <h2>Peramalan Penjualan Mobil</h2>
+
+    <!-- FORM FILTER BULAN -->
+    <form method="GET" action="{{ url_for('owner.forecast') }}">
+        <label for="month">Filter Bulan:</label>
+        <input type="month" id="month" name="month" value="{{ filter_month }}">
+        <button type="submit">Filter</button>
+        <a href="{{ url_for('owner.forecast') }}">Reset</a>
+    </form>
+
+    <!-- TABEL DATA PENJUALAN -->
+    <h3>Data Penjualan</h3>
+    <div class="table-scroll">
+    {% if sales_data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Model Mobil</th>
+                <th>Jumlah Terjual</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in sales_data %}
+            <tr>
+                <td>{{ row['tanggal'].strftime('%Y-%m-%d') }}</td>
+                <td>{{ row['model'] }}</td>
+                <td>{{ row['jumlah_terjual'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p>Tidak ada data penjualan.</p>
+    {% endif %}
+
+    <!-- TABEL PERAMALAN -->
+    <h3>Peramalan Penjualan Bulan Depan</h3>
+    <div class="table-scroll">
+    {% if forecast_data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Model Mobil</th>
+                <th>Perkiraan Terjual Bulan Depan (ARIMA)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in forecast_data %}
+            <tr>
+                <td>{{ row['model'] }}</td>
+                <td>{{ row['forecast'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p>Tidak ada hasil peramalan.</p>
+    {% endif %}
+
+    <!-- GRAFIK GARIS PENJUALAN -->
+    <h3>Grafik Total Penjualan per Model per Bulan</h3>
+    <canvas id="salesChart" width="100%" height="40"></canvas>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('salesChart').getContext('2d');
+const salesData = {{ chart_data|tojson | safe }};
+
+const labels = salesData.labels; // bulan
+const datasets = salesData.datasets.map(ds => ({
+    label: ds.label,
+    data: ds.data,
+    borderColor: ds.borderColor,
+    fill: false,
+    tension: 0.2
+}));
+
+new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'top' },
+            title: { display: true, text: 'Trend Penjualan Mobil per Model' },
+            tooltip: { mode: 'index', intersect: false }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: {
+            x: { title: { display: true, text: 'Bulan' } },
+            y: { title: { display: true, text: 'Total Penjualan' }, beginAtZero: true }
+        }
+    }
+});
+</script>
+
+{% endblock %}

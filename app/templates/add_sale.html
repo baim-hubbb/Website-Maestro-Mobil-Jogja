@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Input Penjualan Mobil</h2>
+<form method="POST">
+    <label for="car_id">Pilih Mobil:</label>
+    <select name="car_id" required>
+        {% for car in cars %}
+        <option value="{{ car.id }}">{{ car.merk }} {{ car.model }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label for="tanggal">Tanggal Penjualan:</label>
+    <input type="date" name="tanggal" required><br><br>
+
+    <label for="jumlah_terjual">Jumlah Terjual:</label>
+    <input type="number" name="jumlah_terjual" min="1" required><br><br>
+
+    <button type="submit">Simpan</button>
+</form>
+{% endblock %}

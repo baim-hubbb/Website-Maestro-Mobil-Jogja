@@ -1,0 +1,88 @@
+
+<style>
+body {
+    background: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+.register-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #333;
+}
+.register-container form {
+    display: flex;
+    flex-direction: column;
+}
+.register-container input[type="text"],
+.register-container input[type="email"],
+.register-container input[type="password"],
+.register-container select {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+.register-container input:focus,
+.register-container select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+.register-container button {
+    padding: 12px;
+    background-color: #222;
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.register-container button:hover {
+    background-color: #0056b3;
+}
+.register-container .login-link {
+    text-align: center;
+    margin-top: 15px;
+}
+.register-container .login-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+.register-container .login-link a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="register-container">
+    <h2>Register</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Nama" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <label for="role">Role:</label>
+        <select name="role" id="role">
+            <option value="customer">Customer</option>
+        </select>
+
+        <button type="submit">Daftar</button>
+    </form>
+
+    <div class="login-link">
+        <span>Sudah punya akun? <a href="{{ url_for('auth.login') }}">Login di sini</a></span>
+    </div>
+</div>
+
+

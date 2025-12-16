@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.branch-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.branch-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.branch-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.branch-card p {
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.map-responsive {
+    overflow: hidden;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    position: relative;
+    height: 0;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.map-responsive iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: 0;
+    border-radius: 10px;
+}
+</style>
+
+<div class="branch-wrapper">
+    <!-- Cabang 1 -->
+    <div class="branch-card">
+        <h2>Cabang Maestro Mobil 1</h2>
+        <p><strong>Alamat:</strong> Jl. Wonosari No.KM.9, Gandu, Sendangtirto, Kec. Berbah, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55573</p>
+        <p><strong>Telepon:</strong> +62 812-2723-9603</p>
+        <p><strong>Jam Operasional:</strong> 09.00 – 20.00</p>
+        <div class="map-responsive">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.6626563418076!2d110.4290228107267!3d-7.825483777692945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a50d22f13585f%3A0xfa188d44e2cc49d0!2sMaestro%20Mobil-1!5e0!3m2!1sid!2sid!4v1764485420527!5m2!1sid!2sid" 
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Cabang 2 -->
+    <div class="branch-card">
+        <h2>Cabang Maestro Mobil 2</h2>
+        <p><strong>Alamat:</strong> Jl. Tegalyoso Raya No.Rt 03, Babadan, Sitimulyo, Kec. Piyungan, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55792</p>
+        <p><strong>Telepon:</strong> +62 812-2723-9603</p>
+        <p><strong>Jam Operasional:</strong> 09.00 – 20.00</p>
+        <div class="map-responsive">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.647391781806!2d110.44779891072685!3d-7.827093577711922!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a517f4343f071%3A0xf01e786f75fb43a6!2sMAESTRO%20MOBIL-2!5e0!3m2!1sid!2sid!4v1764485449281!5m2!1sid!2sid" 
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

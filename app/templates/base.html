@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} Maestro Mobil Jogja</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+    <style>
+        /* Flex layout agar footer selalu di bawah */
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+
+        background: 
+            linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.10)),
+            url("{{ url_for('static', filename='images/bg.jpg') }}");
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+        main {
+            flex: 1; /* mengambil sisa ruang */
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        /* Optional: footer tetap rapi pada layar kecil */
+        @media (max-width: 576px) {
+            footer {
+                font-size: 14px;
+                padding: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Maestro Mobil Jogja</div>
+    <ul>
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/about">Tentang Kami</a></li>
+        <li><a href="/listing">Daftar Mobil</a></li>
+        <li><a href="/services">Prosedur Pembelian</a></li>
+        <li><a href="/locations">Cabang</a></li>
+
+        {% if current_user.is_authenticated and current_user.role in ['admin', 'customer'] %}
+            <li><a href="{{ url_for('main.chat') }}">Live Chat</a></li>
+        {% endif %}
+    </ul>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('auth.logout') }}" class="btn-login">Logout</a>
+    {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn-login">Login</a>
+    {% endif %}
+</nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Maestro Mobil Jogja — Jual Beli Mobil Terpercaya</p>
+    </footer>
+
+</body>
+</html>

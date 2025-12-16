@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% set image_name = car.model|lower|replace(' ', '_') ~ '.png' %}
+
+<style>
+.car-header { font-weight: 700; font-size: 28px; text-align: center; }
+.spec-title { font-weight: 600; font-size: 22px; border-bottom: 2px solid #ddd; padding-bottom: 8px; margin-bottom: 15px; text-align: center; }
+.spec-table { margin: 0 auto; width: 100%; max-width: 550px; border-collapse: collapse; } /* tabel di tengah, lebar sama */
+.spec-table th, .spec-table td { padding: 10px 15px; vertical-align: top; }
+.spec-table th { background-color: #f1f3f5; font-weight: 600; border-top-left-radius: 6px; border-bottom-left-radius: 6px; text-align: left; width: 40%; }
+.spec-table td { background-color: #fff; border-top: 1px solid #eee; border-bottom: 1px solid #eee; text-align: left; width: 60%; }
+.car-image { width: 100%; border-radius: 10px; object-fit: cover; max-height: 380px; }
+.card { border-radius: 10px; }
+.container-centered { max-width: 600px; margin: 0 auto 30px auto; }
+@media (max-width: 576px) {
+    .spec-table th, .spec-table td { display: block; width: 100%; }
+    .spec-table th { border-radius: 6px 6px 0 0; }
+    .spec-table td { border-radius: 0 0 6px 6px; border-top: none; }
+}
+</style>
+
+<div class="container mt-4">
+
+    <!-- Judul -->
+    <div class="mb-4">
+        <div class="car-header">{{ car.merk }} {{ car.model }} ({{ car.tahun }})</div>
+    </div>
+
+    <!-- Foto Mobil -->
+    <div class="card mb-4 shadow-sm container-centered">
+        <div class="card-body p-2">
+            <img      
+                src="{{ url_for('static', filename='images/cars/' ~ image_name) }}"
+                onerror="this.src='{{ url_for('static', filename='images/cars/default.jpg') }}'"
+                class="car-image"
+                alt="{{ car.merk }} {{ car.model }}">
+        </div>
+    </div>
+
+    <!-- Informasi Mobil -->
+    <div class="card shadow-sm container-centered mb-4">
+        <div class="card-body">
+            <div class="spec-title">Informasi Mobil</div>
+            <table class="table spec-table">
+                <tr><th>Merk</th><td>{{ car.merk }}</td></tr>
+                <tr><th>Model</th><td>{{ car.model }}</td></tr>
+                <tr><th>Tahun</th><td>{{ car.tahun }}</td></tr>
+                <tr><th>Harga</th><td>Rp {{ "{:,.0f}".format(car.harga) }}</td></tr>
+                <tr><th>Jumlah Unit</th><td>{{ car.jumlah_unit }}</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Spesifikasi Mobil -->
+    <div class="card shadow-sm container-centered mb-4">
+        <div class="card-body">
+            <div class="spec-title">Spesifikasi Mobil</div>
+            {% if specs %}
+            <table class="table spec-table">
+                <tr><th>Mesin</th><td>{{ specs.mesin }}</td></tr>
+                <tr><th>Transmisi</th><td>{{ specs.transmisi }}</td></tr>
+                <tr><th>Bahan Bakar</th><td>{{ specs.bahan_bakar }}</td></tr>
+                <tr><th>Warna</th><td>{{ specs.warna }}</td></tr>
+                <tr><th>Fitur</th><td style="white-space: pre-wrap;">{{ specs.fitur }}</td></tr>
+                <tr><th>Catatan</th><td style="white-space: pre-wrap;">{{ specs.catatan }}</td></tr>
+            </table>
+            {% else %}
+                <p class="text-danger text-center">Belum ada spesifikasi untuk mobil ini.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

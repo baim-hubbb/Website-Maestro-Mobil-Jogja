@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.car-card {
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: 15px;
+    background: white;
+    transition: transform 0.2s;
+}
+.car-card:hover { transform: translateY(-5px); }
+.car-img { width: 100%; height: 180px; object-fit: cover; }
+.car-info { padding: 15px; }
+.car-info h4 { margin-top: 0; margin-bottom: 10px; }
+.car-info p { margin: 5px 0; }
+
+/* Search & Filter */
+.search-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+.search-filter input,
+.search-filter select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+.search-filter button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.search-filter button:hover {
+    background-color: #0056b3;
+}
+</style>
+
+<h2>Daftar Mobil</h2>
+
+<!-- Form Pencarian dan Filter -->
+<form class="search-filter" method="GET" action="{{ url_for('main.listing') }}">
+    <input type="text" name="search" placeholder="Cari merk atau model..." value="{{ request.args.get('search', '') }}">
+    
+    <select name="tahun">
+        <option value="">Tahun</option>
+        {% for y in range(2000, 2026) %}
+            <option value="{{ y }}" {% if request.args.get('tahun') == y|string %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+    </select>
+    
+    <select name="transmisi">
+        <option value="">Transmisi</option>
+        <option value="Manual" {% if request.args.get('transmisi') == 'Manual' %}selected{% endif %}>Manual</option>
+        <option value="Otomatis" {% if request.args.get('transmisi') == 'Automatic' %}selected{% endif %}>Otomatis</option>
+    </select>
+
+    <button type="submit">Terapkan</button>
+</form>
+
+<!-- Daftar Mobil -->
+<div style="display:flex; flex-wrap:wrap; justify-content:flex-start;">
+    {% for car in cars %}
+    <div class="car-card">
+
+        {% set image_name = car.model|lower|replace(' ', '_') ~ '.png' %}
+
+        <a href="{{ url_for('main.detail', car_id=car.id) }}">
+            <img class="car-img"
+                 src="{{ url_for('static', filename='images/cars/' ~ image_name) }}"
+                 onerror="this.src='{{ url_for('static', filename='images/cars/default.jpg') }}'"
+                 alt="{{ car.merk }} {{ car.model }}">
+        </a>
+
+        <div class="car-info">
+            <h4>{{ car.merk }} {{ car.model }}</h4>
+            <p><strong>Tahun:</strong> {{ car.tahun }}</p>
+            <p><strong>Harga:</strong> Rp {{ '{:,.0f}'.format(car.harga) }}</p>
+
+            {% if car.specs %}
+                <p><strong>Mesin:</strong> {{ car.specs.mesin }}</p>
+                <p><strong>Transmisi:</strong> {{ car.specs.transmisi }}</p>
+                <p><strong>Bahan Bakar:</strong> {{ car.specs.bahan_bakar }}</p>
+                <p><strong>Warna:</strong> {{ car.specs.warna }}</p>
+            {% else %}
+                <p><em>Belum ada spesifikasi</em></p>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

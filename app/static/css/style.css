@@ -1,0 +1,99 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    padding: 15px 20px;
+    color: white;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navbar ul li a:hover {
+    color: #ffd700; /* highlight saat hover */
+}
+
+/* Tombol login/logout */
+.navbar .btn-login {
+    background-color: #fff;
+    color: #222;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar .btn-login:hover {
+    background-color: #555;
+    color: #fff;
+}
+
+.hero {
+    padding: 60px;
+    background: #cdd9ff;
+    text-align: center;
+}
+
+.car-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.car-card {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    width: 250px;
+    box-shadow: 0 0 5px #aaa;
+}
+
+.detail-container {
+    display: flex;
+    gap: 30px;
+}
+
+/* Responsive untuk layar kecil */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .navbar .btn-login {
+        margin-top: 10px;
+    }
+}

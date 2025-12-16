@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.admin-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.admin-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+.btn-primary:hover { background: #0056b3; }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th { background: #333; color: white; padding: 10px; }
+td { padding: 10px; border-bottom: 1px solid #ddd; }
+
+.btn-danger { background: #d9534f !important; color: white !important; padding: 6px 10px; border-radius: 5px; }
+.btn-warning { background: #f0ad4e !important; color: white !important; padding: 6px 10px; border-radius: 5px; }
+
+form { margin-top: 15px; margin-bottom: 15px; }
+form input, form select { padding: 6px; margin-right: 10px; border-radius: 5px; border: 1px solid #ccc; }
+form button { padding: 6px 12px; border-radius: 5px; border: none; background: #007bff; color: white; cursor: pointer; }
+form button:hover { background: #0056b3; }
+</style>
+
+<div class="admin-container">
+    <div class="admin-title">Dashboard Admin</div>
+    <hr>
+
+    <!-- FORM TAMBAH MOBIL -->
+    <h3>Tambah Mobil Baru</h3>
+    <form action="{{ url_for('add_car.add_car') }}" method="POST">
+        <input type="text" name="merk" placeholder="Merk" required>
+        <input type="text" name="model" placeholder="Model" required>
+        <input type="number" name="tahun" placeholder="Tahun" required>
+        <input type="number" name="harga" placeholder="Harga" required>
+        <input type="number" name="jumlah_unit" placeholder="Jumlah Unit" required>
+        <button type="submit">Tambah Mobil</button>
+    </form>
+
+    <!-- Form input penjualan -->
+    <h3>Input Penjualan Mobil</h3>
+    <form method="POST" action="{{ url_for('admin.dashboard') }}">
+        <select name="car_id" required>
+            {% for car in cars %}
+            <option value="{{ car.id }}">{{ car.merk }} {{ car.model }} (Stok: {{ car.jumlah_unit }})</option>
+            {% endfor %}
+        </select>
+        <input type="date" name="tanggal" required>
+        <input type="number" name="jumlah_terjual" min="1" placeholder="Jumlah terjual" required>
+        <button type="submit">Tambah Penjualan</button>
+    </form>
+
+    <hr>
+
+    <!-- TABEL LIST MOBIL -->
+    <h3>Daftar Mobil</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Merk</th>
+                <th>Model</th>
+                <th>Tahun</th>
+                <th>Harga</th>
+                <th>Jumlah Unit</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+            <tr>
+                <td>{{ car.id }}</td>
+                <td>{{ car.merk }}</td>
+                <td>{{ car.model }}</td>
+                <td>{{ car.tahun }}</td>
+                <td>Rp {{ "{:,.0f}".format(car.harga)|replace(",",".") }}</td>
+                <td>{{ car.jumlah_unit }}</td>
+                <td>
+                    <!-- UPDATE -->
+                    <form action="{{ url_for('add_car.update_car', id=car.id) }}" method="POST" style="display:inline;">
+                        <input type="text" name="merk" value="{{ car.merk }}" required>
+                        <input type="text" name="model" value="{{ car.model }}" required>
+                        <input type="number" name="tahun" value="{{ car.tahun }}" required>
+                        <input type="number" name="harga" value="{{ car.harga }}" required>
+                        <input type="number" name="jumlah_unit" value="{{ car.jumlah_unit }}" required>
+                        <button class="btn-warning">Update</button>
+                    </form>
+                    <!-- DELETE -->
+                    <a href="{{ url_for('add_car.delete_car', id=car.id) }}"
+                       class="btn-danger"
+                       onclick="return confirm('Hapus mobil ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
